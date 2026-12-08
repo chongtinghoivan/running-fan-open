@@ -1,0 +1,432 @@
+:root {
+  --rf-bg: #0d1117;
+  --rf-panel: #161b22;
+  --rf-border: #30363d;
+  --rf-text: #e6edf3;
+  --rf-muted: #8b949e;
+  --rf-accent: #39d353;       /* lighter green = met */
+  --rf-started: #0f5132;      /* darker green = started */
+  --rf-none: #2b2b2b;
+  --rf-radius: 14px;
+  --rf-maxw: 980px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 50% -10%, #12233b 0%, var(--rf-bg) 60%);
+  color: var(--rf-text);
+  min-height: 100vh;
+}
+
+#root {
+  max-width: var(--rf-maxw);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.rf-app {
+  padding-top: 28px;
+  padding-bottom: 60px;
+}
+
+/* Header */
+.rf-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rf-border);
+  margin-bottom: 22px;
+}
+.rf-logo {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--rf-text);
+}
+.rf-logo::before { content: "🏃"; margin-right: 8px; }
+.rf-tagline {
+  color: var(--rf-muted);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.rf-main { display: grid; gap: 22px; }
+
+/* Tap panel */
+.rf-tap-panel {
+  background: var(--rf-panel);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius);
+  padding: 22px;
+}
+.rf-tap-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.rf-kicker { color: var(--rf-muted); font-size: 13px; letter-spacing: 0.03em; }
+.rf-steps { display: flex; align-items: baseline; gap: 6px; }
+.rf-steps-num {
+  font-size: 48px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.rf-steps-goal { color: var(--rf-muted); font-size: 20px; }
+.rf-state-badge {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+.rf-state-none { background: rgba(255,255,255,0.05); color: var(--rf-muted); }
+.rf-state-started { background: rgba(15,81,50,0.4); color: #2ea043; }
+.rf-state-met { background: rgba(57,211,83,0.16); color: var(--rf-accent); }
+
+.rf-tap-btn {
+  width: 100%;
+  padding: 26px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #0b1a10;
+  background: var(--rf-accent);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.06s ease, filter 0.12s ease;
+  box-shadow: 0 8px 0 #1c8a3c;
+}
+.rf-tap-btn:active { transform: translateY(5px); box-shadow: 0 3px 0 #1c8a3c; }
+.rf-tap-btn-flash { filter: brightness(1.15); }
+
+.rf-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+.rf-ghost-btn {
+  background: transparent;
+  color: var(--rf-text);
+  border: 1px solid var(--rf-border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.rf-ghost-btn:hover { background: rgba(255,255,255,0.04); }
+.rf-disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  color: var(--rf-muted);
+}
+.rf-disabled:hover { background: transparent; }
+
+/* Lock toggle (mobile): greys out Set Zero while running. */
+.rf-lock-btn {
+  background: transparent;
+  border: 1px solid var(--rf-border);
+  border-radius: 8px;
+  width: 38px;
+  height: 34px;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rf-lock-btn.rf-locked {
+  border-color: var(--rf-accent);
+  background: rgba(57,211,83,0.12);
+}
+
+.rf-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--rf-muted);
+  position: relative;
+}
+.rf-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.rf-switch-track {
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--rf-none);
+  position: relative;
+  transition: background 0.15s;
+}
+.rf-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #6e7681;
+  transition: transform 0.15s, background 0.15s;
+}
+.rf-switch input:checked + .rf-switch-track { background: var(--rf-accent); }
+.rf-switch input:checked + .rf-switch-track::after {
+  transform: translateX(18px);
+  background: #0b1a10;
+}
+
+.rf-target-inline { display: flex; align-items: center; gap: 8px; }
+/* Tap-sound library panel */
+.rf-sound-panel { display: flex; flex-direction: column; gap: 8px; max-width: 260px; }
+.rf-sound-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rf-sound-list { display: flex; flex-direction: column; gap: 4px; }
+.rf-sound-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; border-radius: 8px;
+  border: 1px solid var(--rf-border);
+  cursor: pointer; user-select: none; font-size: 13px;
+  color: var(--rf-text);
+}
+.rf-sound-item:hover { background: rgba(255,255,255,0.04); }
+.rf-sound-item.rf-sound-active {
+  border-color: var(--rf-accent);
+  background: color-mix(in srgb, var(--rf-accent) 12%, transparent);
+}
+.rf-sound-check { width: 14px; text-align: center; color: var(--rf-muted); }
+.rf-sound-item.rf-sound-active .rf-sound-check { color: var(--rf-accent); }
+.rf-sound-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rf-sound-del {
+  background: transparent; border: 0; color: var(--rf-muted);
+  font-size: 16px; line-height: 1; cursor: pointer; padding: 0 4px;
+}
+.rf-sound-del:hover { color: var(--rf-text); }
+.rf-target-inline label {
+  font-size: 13px;
+  color: var(--rf-muted);
+  letter-spacing: 0.02em;
+}
+.rf-target-inline input {
+  width: 96px;
+  background: var(--rf-bg);
+  border: 1px solid var(--rf-border);
+  color: var(--rf-text);
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.rf-target-inline button {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--rf-border);
+  color: var(--rf-text);
+  border-radius: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Graph */
+.rf-graph-panel {
+  background: var(--rf-panel);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius);
+  padding: 22px;
+}
+.rf-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--rf-text);
+}
+
+/* Header row: title on the left, year button on the right (GitHub-style). */
+.rf-graph-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+/* Single source of truth for square size + pitch so squares and weekdays
+   stay perfectly aligned. */
+.rf-graph {
+  --cell: 11px;
+  --pitch: 3px;
+  --cell-total: calc(var(--cell) + var(--pitch));
+  position: relative;   /* anchor for the absolute-positioned tooltip */
+}
+
+.rf-graph-scroll { overflow-x: auto; padding-bottom: 4px; }
+.rf-graph-body { display: flex; gap: 6px; margin-top: 6px; }
+.rf-graph-weekdays {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pitch);
+  width: 30px;
+  flex: 0 0 30px;
+  padding-top: 1px;
+}
+.rf-weekday {
+  height: var(--cell);
+  font-size: 9px;
+  color: var(--rf-muted);
+  line-height: var(--cell);
+}
+.rf-graph-heat { display: flex; gap: var(--pitch); }
+.rf-graph-col { display: flex; flex-direction: column; gap: var(--pitch); }
+.rf-square {
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 2px;
+  display: inline-block;
+}
+.rf-square-live { cursor: pointer; }  /* interactive squares show a pointer */
+.rf-square-blank { visibility: hidden; }
+
+/* Tooltip (hover / tap). Absolute-positioned inside .rf-graph. */
+.rf-tip {
+  position: absolute;
+  z-index: 5;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #1c2128;
+  border: 1px solid var(--rf-border);
+  color: var(--rf-text);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+  pointer-events: none;
+}
+.rf-tip-below { transform: translate(-50%, 0); }
+
+/* Year selector (GitHub-style, on the right of the header row). */
+.rf-year-wrap { position: relative; }
+.rf-year-btn {
+  background: var(--rf-accent);
+  color: #0b1a10;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rf-year-caret { font-size: 10px; }
+.rf-year-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 100px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--rf-panel);
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+  z-index: 20;
+}
+.rf-year-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--rf-text);
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.rf-year-item:hover { background: rgba(255,255,255,0.05); }
+.rf-year-item.rf-year-active { color: var(--rf-accent); font-weight: 700; }
+
+.rf-graph-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--rf-muted);
+  flex-wrap: wrap;
+}
+.rf-graph-legend .rf-square { display: inline-block; }
+.rf-legend-note { margin-left: 8px; font-style: italic; }
+
+.rf-footer {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rf-border);
+  color: var(--rf-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  /* Fill most of the viewport so the button lands in the middle (thumb zone). */
+  .rf-tap-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 62svh;
+    gap: 16px;
+  }
+  .rf-steps-num { font-size: 44px; }
+
+  /* Big centered square — the running thumb target. */
+  .rf-tap-btn {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1 / 1;
+    margin: auto 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 30px;
+    line-height: 1;
+  }
+  .rf-tap-btn::before {
+    content: "";
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(11, 26, 16, 0.14);
+  }
+
+  .rf-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* Compact the graph so it fits portrait width with no scroll. */
+  .rf-graph {
+    --cell: clamp(3px, calc((100vw - 212px) / 49), 7px);
+    --pitch: 2px;
+    --cell-total: calc(var(--cell) + var(--pitch));
+  }
+  .rf-graph-weekdays { width: 28px; flex: 0 0 28px; }
+  .rf-graph-body { gap: 4px; }
+  .rf-weekday { font-size: 8px; }
+}
+@media (min-width: 721px) {
+  .rf-lock-btn { display: none; }  /* lock is a mobile-only safeguard */
+}

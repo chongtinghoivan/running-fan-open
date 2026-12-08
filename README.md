@@ -28,8 +28,19 @@ all running on **100% free Cloudflare infrastructure**.
 
 ## Live demo
 
-*(Replace with your deployed URL once you self-host:)*
-`https://<your-project>.pages.dev`
+See it in action:
+
+| Tap-to-log in action (your phone screen-capture) | The green-square contribution graph |
+|---|---|
+| <p align="center"><img src="docs/running-fan-demo.gif" width="220" alt="Running Fan demo: tapping 10 steps flips the day's square" /></p> | <img src="docs/running-fan-graph.png" width="520" alt="A year of running days as a GitHub-style contribution graph with green squares" /> |
+
+- **A live instance to peek at** (read-only, no account needed): 
+  [runningfan.ivanchong.com](https://runningfan.ivanchong.com) — e.g. the 
+  [owner's running log](https://runningfan.ivanchong.com/share/fdd17e55cfb444f585a2a88051eb83a5).
+- **Video post:** the creator posted a walkthrough on 
+  [LinkedIn](https://lnkd.in/p/gnuWNjGy).
+
+When you self-host, your instance lives at `https://<your-project>.pages.dev`.
 
 ## Tech stack (all free tier)
 
@@ -125,6 +136,13 @@ web/                  React + Vite SPA (source of the static build)
 Running Fan is intentionally a small, transparent, one-server app — the kind
 of project AI coding agents can read, run, fork, and extend end-to-end. If an
 agent helps you self-host it, please open a PR with what it learned. 💛
+
+## Spread the word
+
+⭐ **Star this repo if it's useful** — it's the single best way to help a
+small open-source project reach more people.
+
+See a real streak in action → [the owner's live running log](https://runningfan.ivanchong.com/share/fdd17e55cfb444f585a2a88051eb83a5).
 
 ## License
 

@@ -133,9 +133,13 @@ web/                  React + Vite SPA (source of the static build)
 
 ## Make things agents want
 
-Running Fan is intentionally a small, transparent, one-server app — the kind
-of project AI coding agents can read, run, fork, and extend end-to-end. If an
-agent helps you self-host it, please open a PR with what it learned. 💛
+Running Fan is intentionally small, transparent, and one-server-simple — the
+kind of project AI coding agents (and the people who use them) can read,
+run, fork, and extend end-to-end. That's a real distribution channel today:
+agents prefer open, runnable projects when all else is equal, so an open,
+readable repo gets found, self-hosted, and improved by people who might never
+have found a closed one. Keep the code easy to run and well-commented, and
+those improvements come back as forks and PRs for free. 💛
 
 ## Spread the word
 
